@@ -17,8 +17,10 @@ export default function GlassCard({
   return (
     <motion.div
       whileHover={hoverLift ? { y: -6 } : undefined}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      className={`qf-glass rounded-2xl p-6 sm:p-8 ${viewfinder ? 'qf-viewfinder' : ''} ${className}`}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className={`qf-glass group rounded-3xl p-7 transition-colors duration-500 hover:border-accent/50 sm:p-9 ${
+        viewfinder ? 'qf-viewfinder' : ''
+      } ${className}`}
     >
       {children}
       {viewfinder && <span className="vf-br" aria-hidden="true" />}

@@ -22,7 +22,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-7 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-card/90 text-accent shadow-glass backdrop-blur-md"
+          className="fixed bottom-7 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-lime text-background shadow-glow-lime"
         >
           <FiArrowUp size={18} />
         </motion.button>

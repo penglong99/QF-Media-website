@@ -28,7 +28,7 @@ export default function PortfolioCard({ item, onOpen }: PortfolioCardProps) {
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-90 transition-opacity group-hover:opacity-95" />
 
       <div className="absolute inset-x-0 bottom-0 p-5">
-        <span className="font-mono text-[10px] tracking-[0.25em] text-accent uppercase">{item.category}</span>
+        <span className="font-label text-[10px] tracking-[0.25em] text-accent uppercase">{item.category}</span>
         <h3 className="mt-1.5 text-lg text-white leading-snug">{item.title}</h3>
         <p className="mt-1 text-xs text-white/45">{item.client} · {item.year}</p>
       </div>

@@ -19,7 +19,7 @@ export default function CategoryFilter({ categories, active, onChange }: Categor
             key={category}
             type="button"
             onClick={() => onChange(category)}
-            className={`relative rounded-full px-5 py-2.5 font-mono text-xs tracking-[0.15em] uppercase transition-colors ${
+            className={`relative rounded-full px-5 py-2.5 font-label text-xs tracking-[0.15em] uppercase transition-colors ${
               isActive ? 'text-background' : 'text-white/60 hover:text-white'
             }`}
           >

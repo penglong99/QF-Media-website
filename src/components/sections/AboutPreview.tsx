@@ -1,74 +1,68 @@
 import { motion } from 'framer-motion';
-import { FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight, FiMapPin } from 'react-icons/fi';
 import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import Button from '@/components/ui/Button';
-import { stats } from '@/data/values';
-import { useCountUp } from '@/hooks/useCountUp';
 import heroPic from '@/assets/hero-pic.png';
-
-function StatCounter({ value, suffix, label }: { value: number; suffix?: string; label: string }) {
-  const { ref, value: animated } = useCountUp(value);
-  return (
-    <div ref={ref}>
-      <div className="font-display text-5xl text-accent">
-        {animated}
-        {suffix}
-      </div>
-      <div className="mt-2 font-mono text-xs tracking-[0.2em] text-white/45 uppercase">{label}</div>
-    </div>
-  );
-}
 
 export default function AboutPreview() {
   return (
-    <section className="py-28 lg:py-36">
+    <section className="py-24 lg:py-36">
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Image stack */}
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-20">
+          {/* Image */}
           <motion.div
-            initial={{ opacity: 0, x: -32 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 40, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="qf-viewfinder rounded-2xl overflow-hidden border border-white/10">
+            <div aria-hidden="true" className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-tr from-accent-deep/40 to-transparent blur-2xl" />
+            <div className="qf-viewfinder group relative overflow-hidden rounded-[2rem] border border-white/15">
               <img
                 src={heroPic}
                 alt="QF-Media production crew on set"
-                className="h-[480px] w-full object-cover sm:h-[560px]"
+                className="h-[440px] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105 sm:h-[540px]"
                 loading="lazy"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
               <span className="vf-br" aria-hidden="true" />
             </div>
-            <div className="absolute -bottom-8 -right-6 hidden w-56 rounded-xl border border-white/10 bg-card/90 p-5 backdrop-blur-md shadow-glass sm:block">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">QF. 2026</p>
-              <p className="mt-2 text-sm text-white/70 leading-relaxed">
-                Independent, founder-led, and based in Pnom Penh.
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="qf-glass absolute -bottom-8 right-4 w-60 rounded-3xl p-5 sm:-right-6"
+            >
+              <p className="font-label text-xs font-semibold uppercase tracking-[0.22em] text-lime">QF. 2026</p>
+              <p className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-muted">
+                <FiMapPin className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
+                Based in Phnom Penh, Cambodia.
               </p>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Copy */}
           <div>
             <SectionHeading
-              eyebrow="00:01 — About QF-Media"
-              title="A studio built around one idea: make it worth watching."
-              description="QF-Media is a full-service creative agency. We pair cinematic production with sharp strategy, so the work doesn't just look good — it earns attention and holds it."
+              eyebrow="About Us"
+              title="WE DON'T JUST CAPTURE MOMENTS."
+              description="QF Media is a professional media production company specializing in premium livestreaming, photography, videography, and studio production. We combine creativity, technical expertise, and attention to detail to create visual experiences that inspire audiences, strengthen brands, and make every moment unforgettable."
             />
 
-            {/* <div className="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4">
-              {stats.map((stat) => (
-                <StatCounter key={stat.id} value={stat.value} suffix={stat.suffix} label={stat.label} />
-              ))}
-            </div> */}
-
-            <div className="mt-12">
-              <Button to="/about" variant="secondary" icon={<FiArrowRight />}>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mt-10"
+            >
+              <Button to="/about" variant="outline" icon={<FiArrowRight />}>
                 More About Us
               </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </Container>

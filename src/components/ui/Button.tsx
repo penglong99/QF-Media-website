@@ -13,19 +13,26 @@ interface ButtonProps {
   href?: string;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
-  onClick?: MouseEventHandler<HTMLButtonElement>;
+  onClick?: MouseEventHandler<HTMLElement>;
   'aria-label'?: string;
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-accent text-background hover:shadow-glow-accent hover:bg-accent-glow',
-  secondary: 'bg-card text-white hover:bg-card-light border border-white/10',
-  outline: 'bg-transparent text-white border border-white/25 hover:border-accent hover:text-accent',
-  ghost: 'bg-transparent text-white hover:text-accent',
+  primary: 'bg-lime text-background hover:bg-lime-soft hover:shadow-glow-lime',
+  secondary: 'bg-card/70 text-white border border-white/15 hover:bg-card-light hover:border-white/30',
+  outline: 'bg-white/[0.03] text-white border border-white/35 backdrop-blur-sm hover:border-white hover:bg-white/10',
+  ghost: 'bg-transparent text-white hover:text-lime',
+};
+
+const iconStyles: Record<Variant, string> = {
+  primary: '',
+  secondary: '',
+  outline: 'border-l border-white/30 pl-3',
+  ghost: '',
 };
 
 const baseClasses =
-  'inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed';
+  'group/btn inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 font-label text-[15px] font-semibold tracking-wide transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50';
 
 export default function Button({
   children,
@@ -40,23 +47,27 @@ export default function Button({
   ...rest
 }: ButtonProps) {
   const classes = `${baseClasses} ${variantStyles[variant]} ${className}`;
+  const wrapperClass = className.includes('w-full') ? 'block w-full' : 'inline-block';
 
   const content = (
     <>
       <span>{children}</span>
-      {icon && <span className="text-base">{icon}</span>}
+      {icon && (
+        <span
+          className={`flex text-base transition-transform duration-300 group-hover/btn:translate-x-1 ${iconStyles[variant]}`}
+        >
+          {icon}
+        </span>
+      )}
     </>
   );
 
-  const motionProps = {
-    whileHover: { scale: 1.03 },
-    whileTap: { scale: 0.97 },
-  };
+  const motionProps = { whileTap: { scale: 0.97 } };
 
   if (to) {
     return (
-      <motion.div {...motionProps} className="inline-block">
-        <Link to={to} className={classes} {...rest}>
+      <motion.div {...motionProps} className={wrapperClass}>
+        <Link to={to} className={classes} onClick={onClick} {...rest}>
           {content}
         </Link>
       </motion.div>
@@ -64,9 +75,16 @@ export default function Button({
   }
 
   if (href) {
+    const isExternal = /^https?:\/\//.test(href);
     return (
-      <motion.div {...motionProps} className="inline-block">
-        <a href={href} className={classes} target="_blank" rel="noopener noreferrer" {...rest}>
+      <motion.div {...motionProps} className={wrapperClass}>
+        <a
+          href={href}
+          className={classes}
+          onClick={onClick}
+          {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          {...rest}
+        >
           {content}
         </a>
       </motion.div>
@@ -74,14 +92,7 @@ export default function Button({
   }
 
   return (
-    <motion.button
-      {...motionProps}
-      type={type}
-      disabled={disabled}
-      onClick={onClick}
-      className={classes}
-      {...rest}
-    >
+    <motion.button {...motionProps} type={type} disabled={disabled} onClick={onClick} className={classes} {...rest}>
       {content}
     </motion.button>
   );

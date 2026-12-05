@@ -1,12 +1,10 @@
-import { FiInstagram, FiTwitter, FiLinkedin, FiYoutube } from 'react-icons/fi';
-import { FaBehance, FaDribbble } from 'react-icons/fa';
+import { FaFacebookF, FaLinkedinIn, FaTelegramPlane, FaTiktok } from 'react-icons/fa';
 import type { SocialLink } from '@/types';
 
+// TODO: replace each url with QF Media's actual profile link.
 export const socialLinks: SocialLink[] = [
-  { name: 'Instagram', url: 'https://instagram.com', icon: FiInstagram },
-  { name: 'Twitter', url: 'https://twitter.com', icon: FiTwitter },
-  { name: 'LinkedIn', url: 'https://linkedin.com', icon: FiLinkedin },
-  { name: 'YouTube', url: 'https://youtube.com', icon: FiYoutube },
-  { name: 'Behance', url: 'https://behance.net', icon: FaBehance },
-  { name: 'Dribbble', url: 'https://dribbble.com', icon: FaDribbble },
+  { name: 'Telegram', url: 'https://t.me/QF_MEDIA', icon: FaTelegramPlane },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61590457329155', icon: FaFacebookF },
+  { name: 'TikTok', url: 'https://tiktok.com/', icon: FaTiktok },
+  { name: 'LinkedIn', url: 'https://linkedin.com/', icon: FaLinkedinIn },
 ];

@@ -20,7 +20,10 @@ export type PortfolioCategory =
   | 'Branding'
   | 'Photography'
   | 'Web Design'
-  | 'Social Media';
+  | 'Social Media'
+  | 'Videography & Photography'
+  | 'Professional Equipment'
+  | 'Video';
 
 export interface PortfolioItem {
   id: string;

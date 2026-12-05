@@ -105,7 +105,7 @@ export default function Lightbox({ items, activeId, onClose, onNavigate }: Light
             </div>
             <div className="mt-5 flex flex-col gap-2 px-1 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="font-mono text-[10px] tracking-[0.25em] text-accent uppercase">
+                <span className="font-label text-[10px] tracking-[0.25em] text-accent uppercase">
                   {current.category} · {current.year}
                 </span>
                 <h3 className="mt-1 text-2xl text-white">{current.title}</h3>

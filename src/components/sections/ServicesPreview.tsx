@@ -8,13 +8,13 @@ import { services } from '@/data/services';
 
 export default function ServicesPreview() {
   return (
-    <section className="py-28 lg:py-36 bg-surface border-y border-white/5">
+    <section className="qf-band py-24 lg:py-36">
       <Container>
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
-            eyebrow="00:02 — What We Do"
-            title="Six disciplines, one creative team."
-            description="Every service is handled in-house, by people who collaborate daily — not a patchwork of freelancers stitched together per project."
+            eyebrow="What We Do"
+            title="EVERYTHING YOU NEED. ALL IN ONE PLACE."
+            description="From livestreaming and video production to photography and studio services, QF Media delivers complete creative solutions under one roof."
           />
           <div className="shrink-0">
             <Button to="/services" variant="outline" icon={<FiArrowRight />}>
@@ -23,33 +23,42 @@ export default function ServicesPreview() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, i) => (
             <motion.div
               key={service.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
               <Link
-                to="/services"
-                className="qf-viewfinder group flex h-full flex-col justify-between bg-background p-8 transition-colors hover:bg-card"
+                to={`/services#${service.id}`}
+                className="qf-tile group flex h-full flex-col justify-between"
               >
-                <div>
+                {/* Hover light sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent-deep/0 blur-3xl transition-colors duration-700 group-hover:bg-accent-deep/40"
+                />
+                <div className="relative">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] tracking-[0.25em] text-accent/70">
-                      {service.timecode}
+                    <span className="qf-icon-badge group-hover:border-lime/60 group-hover:bg-lime group-hover:text-background">
+                      <service.icon aria-hidden="true" />
                     </span>
-                    <service.icon className="text-2xl text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />
+                    <span className="font-label text-sm tracking-[0.2em] text-white/35">{service.timecode}</span>
                   </div>
-                  <h3 className="mt-6 text-2xl text-white">{service.title}</h3>
-                  <p className="mt-3 text-sm text-white/55 leading-relaxed">{service.shortDescription}</p>
+                  <h3 className="mt-7 text-[1.75rem] leading-tight text-white">{service.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted/80">{service.shortDescription}</p>
                 </div>
-                <div className="mt-8 flex items-center gap-1.5 text-xs font-medium text-white/40 transition-colors group-hover:text-accent">
-                  Learn more <FiArrowUpRight />
+                <div className="relative mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                  <span className="font-label text-sm font-semibold tracking-wide text-white/60 transition-colors group-hover:text-lime">
+                    Learn more
+                  </span>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/70 transition-all duration-300 group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-background">
+                    <FiArrowUpRight aria-hidden="true" />
+                  </span>
                 </div>
-                <span className="vf-br" aria-hidden="true" />
               </Link>
             </motion.div>
           ))}

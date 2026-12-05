@@ -11,7 +11,7 @@ export default function PortfolioGrid({ items, onOpen }: PortfolioGridProps) {
   if (items.length === 0) {
     return (
       <div className="py-24 text-center">
-        <p className="font-mono text-sm tracking-[0.15em] text-white/40 uppercase">
+        <p className="font-label text-sm tracking-[0.15em] text-white/40 uppercase">
           No projects in this category yet.
         </p>
       </div>

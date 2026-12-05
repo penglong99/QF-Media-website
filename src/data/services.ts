@@ -1,53 +1,74 @@
 import {
+  FiCast,
   FiFilm,
   FiPenTool,
   FiCamera,
-  FiLayout,
-  FiShare2,
+  FiHome,
+  FiMusic,
   FiZap,
+  FiVideo,
 } from 'react-icons/fi';
 import type { Service } from '@/types';
 
 export const services: Service[] = [
   {
-    id: 'video-production',
-    title: 'Video Production',
-    shortDescription: 'Cinematic films, commercials, and brand documentaries.',
+    id: 'livestream-production',
+    title: 'LIVESTREAM PRODUCTION',
+    shortDescription: 'Deliver professional multi-camera livestreams for conferences, corporate events, ceremonies, concerts, and online broadcasts with reliable, broadcast-quality production.',
     description:
-      'From concept to color grade, we write, shoot, and edit video that holds attention. Our crews handle everything in-house — scripting, direction, multi-camera shoots, and post-production — so your story stays consistent from the first frame to the last.',
-    icon: FiFilm,
-    features: ['Brand films & commercials', 'Documentary storytelling', 'Multi-camera production', 'Color grading & sound design'],
+      'Deliver seamless, broadcast-quality livestreams for conferences, ceremonies, corporate events, and hybrid experiences. Our team manages every technical detail, ensuring your audience enjoys a reliable and engaging live broadcast.',
+    icon: FiCast,
+    features: ['Multi-camera production', 'Facebook • YouTube • Zoom streaming', 'Live graphics & presentations', 'Professional audio & technical support'],
     timecode: '00:01',
   },
   {
-    id: 'branding-design',
-    title: 'Photoeshoots',
-    shortDescription: 'Visual systems that make brands instantly recognizable.',
+    id: 'videography',
+    title: 'VIDEOGRAPHY',
+    shortDescription: 'Transform your ideas into cinematic videos—from promotional films and event highlights to documentaries, interviews, and commercial productions.',
     description:
-      'We create stunning photos that capture your personality, emotions, and special moments. From planning the concept to the final edited images, every detail is crafted to deliver timeless memories and professional-quality results.',
-    icon: FiPenTool,
-    features: ['Logo & visual identity', 'Portrait Photoshoots', 'Professional Photo Editing', 'Graduation & Pre-Wedding Shoots'],
+      'From concept to final edit, we produce compelling videos that capture attention and communicate your message. Every production combines creative storytelling, professional cinematography, and meticulous post-production.',
+    icon: FiVideo,
+    features: ['Corporate & promotional videos', 'Event highlight films', 'Documentary & interview production', 'Editing, color grading & sound design'],
     timecode: '00:02',
   },
   {
     id: 'photography',
-    title: 'Photography',
-    shortDescription: 'Product, editorial, and campaign photography.',
+    title: 'PHOTOGRAPHY',
+    shortDescription: 'Capture every important moment with professional photography for events, corporate branding, products, portraits, and marketing campaigns.',
     description:
-      'Our photographers light, shoot, and retouch with a cinematic eye — whether it is a product on a seamless backdrop or a campaign shot on location. Every frame is composed to work across web, print, and social.',
+      'Capture every important moment with high-quality photography tailored for businesses, organizations, events, and marketing campaigns. Every image is crafted to tell a story and strengthen your brand.',
     icon: FiCamera,
-    features: ['Product & e-commerce', 'Editorial & lifestyle', 'Event coverage', 'Retouching & art direction'],
+    features: ['Corporate & event photography', 'Photoshooting', 'Product photography', 'Professional photo editing'],
     timecode: '00:03',
   },
   {
-    id: 'web-digital',
-    title: 'Live streaming',
-    shortDescription: 'Fast, modern websites built to convert.',
+    id: 'studio-rental',
+    title: 'STUDIO RENTAL',
+    shortDescription: 'A modern, fully equipped studio designed for video production, photography sessions, podcasts, interviews, and creative content creation.',
     description:
-      'We deliver professional live streaming solutions that ensure your event reaches audiences anywhere in real time. From setup to broadcast, we provide reliable, high-quality streaming for a seamless viewing experience.',
-    icon: FiLayout,
-    features: ['Multi-Camera Live Streaming', 'Event & Conference Streaming', 'Social Media Live Broadcast', 'Professional Audio & Video Setup'],
+      'A modern creative space designed for photography, video production, podcasts, interviews, livestreams, and content creation—fully equipped to bring your ideas to life.',
+    icon: FiHome,
+    features: ['Photography & video studio', 'Podcast & interview setup', 'Professional lighting', 'Flexible hourly & daily rental'],
     timecode: '00:04',
   },
- 
+  {
+    id: 'podcast-audio',
+    title: 'PODCAST & AUDIO',
+    shortDescription: 'Record crystal-clear podcasts, voice-overs, interviews, and music in a professional acoustic environment with high-quality equipment.',
+    description:
+      'Produce professional podcasts, voice-overs, interviews, and audio recordings with crystal-clear sound. From recording to editing, we ensure every word is heard with clarity.',
+    icon: FiMusic,
+    features: ['Podcast recording', 'Voice-over production', 'Audio editing & mastering', 'Multi-microphone recording'],
+    timecode: '00:05',
+  },
+  {
+    id: 'graphic-design',
+    title: 'GRAPHIC DESIGN PACKAGE',
+    shortDescription: 'Professional design packages for logos, social media, event materials, and marketing—keeping your brand consistent and memorable.',
+    description:
+      'From brand identity to event and marketing materials, our graphic design packages give your brand a polished, consistent look across every platform. Each package is tailored to your needs, combining creative concepts with professional design execution.',
+    icon: FiPenTool,
+    features: ['Logo & brand identity design', 'Social media graphics & templates', 'Event posters, banners & backdrops', 'Print materials & presentations'],
+    timecode: '00:06',
+  },
 ];

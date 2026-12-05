@@ -16,9 +16,9 @@ export default function NotFound() {
             transition={{ duration: 0.6 }}
             className="text-center"
           >
-            <span className="qf-eyebrow !mx-auto !inline-flex justify-center">Error 00:04:04</span>
-            <h1 className="mt-6 font-display text-7xl sm:text-8xl text-white">Scene Missing</h1>
-            <p className="mx-auto mt-5 max-w-sm text-white/55">
+            <span className="qf-eyebrow">Error 00:04:04</span>
+            <h1 className="mt-6 text-6xl sm:text-8xl text-white">Scene Missing</h1>
+            <p className="mx-auto mt-5 max-w-sm qf-body">
               This page didn't make the final cut. Let's get you back to something that did.
             </p>
             <div className="mt-10 flex justify-center">
