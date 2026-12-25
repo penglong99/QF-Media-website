@@ -189,6 +189,338 @@
     transform: translate(0, 0);
   }
 
+  /* Facebook video cropped to cover its card (16:9 source, no black bars) */
+  .qf-fb-cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 100%;
+    min-width: 100%;
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  /* On 16:9 frames, push the edges out so Facebook's own Share button stays hidden */
+  @media (min-width: 640px) {
+    .qf-fb-cover {
+      height: calc(100% + 90px);
+    }
+  }
+  .qf-fb-cover .fb-video,
+  .qf-fb-cover .fb-video > span,
+  .qf-fb-cover iframe {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  /* Contact map (tiles are recoloured navy by the SVG filter in LocationMap) */
+  .qf-map.leaflet-container {
+    background: #071f45;
+    font: inherit;
+  }
+  .qf-map .leaflet-tile-pane {
+    filter: url('#qf-map-navy');
+  }
+  .qf-map .leaflet-control-attribution {
+    margin-right: 2rem;
+    background: rgba(7, 26, 56, 0.85);
+    color: #b8c7d1;
+    font-size: 11px;
+  }
+  .qf-map .leaflet-control-attribution a {
+    color: #7cc8f0;
+  }
+
+  /* About page photo collage: columns move down by exactly one photo set, then repeat */
+  .qf-collage-column {
+    animation: qf-collage-down 24s linear infinite;
+  }
+  .qf-collage-column-slow {
+    animation-duration: 30s;
+  }
+  .qf-collage:hover .qf-collage-column {
+    animation-play-state: paused;
+  }
+  .qf-collage-photo {
+    animation: qf-photo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .qf-collage-zoom {
+    animation: qf-photo-zoom 7s ease-in-out infinite alternate;
+  }
+  @keyframes qf-collage-down {
+    from {
+      transform: translateY(-33.3333%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes qf-photo-in {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.85);
+    }
+  }
+  @keyframes qf-photo-zoom {
+    to {
+      transform: scale(1.18);
+    }
+  }
+
+  /* Mission target rings and Vision aperture */
+  .qf-target-ring {
+    transform-origin: 100px 100px;
+    animation: qf-ring-out 6s linear infinite;
+  }
+  .qf-aperture {
+    transform-origin: 100px 100px;
+    animation: qf-aperture-turn 40s linear infinite;
+  }
+  @keyframes qf-ring-out {
+    from {
+      opacity: 0.9;
+      transform: scale(0.08);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+  @keyframes qf-aperture-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Stage-light beam: hangs from the top edge and sweeps between two angles */
+  .qf-beam {
+    position: absolute;
+    top: -40px;
+    width: 340px;
+    height: 125%;
+    margin-left: -170px;
+    filter: blur(14px);
+    mix-blend-mode: screen;
+    opacity: 0.45;
+    transform: rotate(var(--beam-from));
+    transform-origin: 50% 0;
+    animation: qf-beam-sweep 12s ease-in-out infinite alternate;
+  }
+  /* Shape lives on a child so the blur above softens its edges */
+  .qf-beam::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(125, 211, 252, 0.75), rgba(56, 140, 240, 0.3) 45%, transparent 88%);
+    clip-path: polygon(46% 0, 54% 0, 92% 100%, 8% 100%);
+  }
+  @media (min-width: 640px) {
+    .qf-beam {
+      opacity: 0.8;
+    }
+  }
+  @keyframes qf-beam-sweep {
+    to {
+      transform: rotate(var(--beam-to));
+    }
+  }
+
+  /* Service card drawings */
+  .qf-sg-live {
+    animation: qf-sg-live 6s linear infinite both;
+  }
+  .qf-sg-wave {
+    animation: qf-sg-wave 2.4s ease-in-out infinite both;
+  }
+  .qf-sg-playhead {
+    animation: qf-sg-playhead 7s linear infinite;
+  }
+  .qf-sg-focus {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qf-sg-focus 5s ease-in-out infinite;
+  }
+  .qf-sg-flash {
+    opacity: 0;
+    animation: qf-sg-flash 5s linear infinite;
+  }
+  .qf-sg-light {
+    opacity: 0.25;
+    animation: qf-sg-light 4s ease-in-out infinite;
+  }
+  .qf-sg-bar {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: qf-sg-bar 1.1s ease-in-out infinite alternate;
+  }
+  .qf-sg-draw {
+    stroke-dasharray: 1;
+    animation: qf-sg-draw 7s ease-in-out infinite;
+  }
+  @keyframes qf-sg-live {
+    0%, 31% { opacity: 1; }
+    34%, 97% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes qf-sg-wave {
+    0%, 100% { opacity: 0.15; }
+    40% { opacity: 0.9; }
+  }
+  @keyframes qf-sg-playhead {
+    0% { transform: translateX(0); opacity: 0; }
+    6%, 94% { opacity: 1; }
+    100% { transform: translateX(220px); opacity: 0; }
+  }
+  @keyframes qf-sg-focus {
+    0%, 100% { transform: scale(1.12); }
+    25% { transform: scale(0.88); }
+    40%, 75% { transform: scale(1); }
+  }
+  @keyframes qf-sg-flash {
+    0%, 54% { opacity: 0; }
+    56% { opacity: 0.55; }
+    66%, 100% { opacity: 0; }
+  }
+  @keyframes qf-sg-light {
+    0%, 100% { opacity: 0.12; }
+    50% { opacity: 0.4; }
+  }
+  @keyframes qf-sg-bar {
+    from { transform: scaleY(0.3); }
+  }
+  @keyframes qf-sg-draw {
+    0% { stroke-dashoffset: 1; opacity: 1; }
+    60%, 85% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+
+  /* Featured work photos drift slowly, like a camera push-in */
+  .qf-work-photo {
+    animation: qf-work-drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes qf-work-drift {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.12) translateX(-1.5%);
+    }
+  }
+
+  /* Why-choose lens: the iris closes and re-opens on the logo, the focus ring turns */
+  .qf-lens-ring {
+    transform-origin: 200px 200px;
+    animation: qf-aperture-turn 60s linear infinite;
+  }
+  .qf-lens-iris {
+    transform-origin: 200px 200px;
+    animation: qf-lens-iris 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .qf-lens-blade {
+    animation: qf-lens-blade 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes qf-lens-iris {
+    0%, 60%, 100% {
+      transform: rotate(0deg);
+    }
+    76%, 80% {
+      transform: rotate(40deg);
+    }
+  }
+  @keyframes qf-lens-blade {
+    0%, 60%, 100% {
+      transform: translateY(0);
+    }
+    76%, 80% {
+      transform: translate(-48.5px, 84px);
+    }
+  }
+
+  /* Values film strip: perforations run past while the frames stay still.
+     Holes sit on the left/right edges, and on the top/bottom edges from lg up. */
+  .qf-film-holes {
+    position: absolute;
+    width: 40px;
+    height: 100%;
+    overflow: hidden;
+  }
+  .qf-film-holes::before {
+    content: '';
+    position: absolute;
+    inset: -40px 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='11' y='9' width='18' height='22' rx='5' fill='%23b8dbf5' fill-opacity='.6'/%3E%3C/svg%3E") 0 0 / 40px 40px;
+    animation: qf-film-run-y 2.4s linear infinite;
+  }
+  /* On phones both strips join into one, so they must run the same way */
+  @media (min-width: 640px) {
+    .qf-film-reverse .qf-film-holes::before {
+      animation-direction: reverse;
+    }
+  }
+  .qf-film-lit {
+    opacity: 0;
+    animation: qf-film-lit 12s ease-in-out infinite;
+  }
+  @media (min-width: 1024px) {
+    .qf-film-holes {
+      width: 100%;
+      height: 44px;
+    }
+    .qf-film-holes::before {
+      inset: 2px -40px;
+      animation-name: qf-film-run-x;
+    }
+  }
+  @keyframes qf-film-run-x {
+    to {
+      transform: translateX(40px);
+    }
+  }
+  @keyframes qf-film-run-y {
+    to {
+      transform: translateY(40px);
+    }
+  }
+  @keyframes qf-film-lit {
+    0%, 22%, 100% {
+      opacity: 0;
+    }
+    6%, 16% {
+      opacity: 1;
+    }
+  }
+
+  /* Services header monitor: progress bar under the service now playing */
+  .qf-monitor-timer {
+    transform-origin: left;
+    animation: qf-monitor-timer 4.5s linear both;
+  }
+  .qf-monitor:hover .qf-monitor-timer,
+  .qf-monitor:focus-within .qf-monitor-timer {
+    animation-play-state: paused;
+  }
+  @keyframes qf-monitor-timer {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* FAQ reply: typing dots */
+  .qf-typing-dot {
+    animation: qf-typing 0.7s ease-in-out infinite alternate both;
+  }
+  @keyframes qf-typing {
+    from {
+      opacity: 0.35;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+
   /* Static film-grain texture */
   .qf-grain {
     pointer-events: none;

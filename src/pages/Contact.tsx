@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { IconType } from 'react-icons';
+import { FaTelegramPlane } from 'react-icons/fa';
 import { FiArrowUpRight, FiClock, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
 import SEO from '@/components/ui/SEO';
 import Container from '@/components/ui/Container';
 import PageHeader from '@/components/layout/PageHeader';
+import LocationMap from '@/components/ui/LocationMap';
 import { socialLinks } from '@/data/social';
 import { contactInfo } from '@/data/contact';
 
@@ -16,13 +19,41 @@ interface ContactMethod {
 }
 
 const methods: ContactMethod[] = [
-  { label: 'Address', value: contactInfo.address, href: contactInfo.mapUrl, icon: FiMapPin, external: true },
-  { label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, icon: FiMail },
   { label: 'Phone', value: contactInfo.phoneDisplay, href: contactInfo.phoneHref, icon: FiPhone },
+  { label: 'Email', value: contactInfo.email, href: `mailto:${contactInfo.email}`, icon: FiMail },
+  { label: 'Address', value: contactInfo.address, href: contactInfo.mapUrl, icon: FiMapPin, external: true },
   { label: 'Hours', value: contactInfo.hours, icon: FiClock },
 ];
 
+const telegramUrl = socialLinks.find((social) => social.name === 'Telegram')?.url;
+
 const ease = [0.22, 1, 0.36, 1] as const;
+
+/** Cambodia is UTC+7 all year, so this is right wherever the visitor is. */
+function isOpenNow() {
+  const hour = (new Date().getUTCHours() + 7) % 24;
+  return hour >= contactInfo.openHour && hour < contactInfo.closeHour;
+}
+
+function OpenStatus() {
+  const [open, setOpen] = useState(isOpenNow);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setOpen(isOpenNow()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold ${
+        open ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-300' : 'border-white/15 bg-white/5 text-white/70'
+      }`}
+    >
+      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${open ? 'bg-emerald-400' : 'bg-white/40'}`} />
+      {open ? 'Open now' : 'Closed now'}
+    </span>
+  );
+}
 
 export default function Contact() {
   return (
@@ -31,7 +62,6 @@ export default function Contact() {
         title="Contact"
         description="Get in touch with QF Media in Cambodia for livestream production, videography, photography, studio rental, podcast & audio, and graphic design."
       />
-
       <PageHeader
         eyebrow="Get In Touch"
         title="LET'S BRING YOUR VISION TO LIFE."
@@ -40,122 +70,115 @@ export default function Contact() {
 
       <section className="py-20 lg:py-28">
         <Container>
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Contact methods */}
-            <div className="flex flex-col gap-5 lg:col-span-7">
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                {methods.map((method, i) => {
-                  const inner = (
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.8, ease }}
+            className="grid grid-cols-1 overflow-hidden rounded-[2rem] border border-white/10 bg-[#071a38] shadow-glass sm:rounded-[2.5rem] lg:grid-cols-12"
+          >
+            {/* Details */}
+            <div className="p-6 sm:p-10 lg:col-span-7 lg:p-12">
+              <h2 className="text-4xl leading-tight text-white sm:text-5xl">Talk to our team</h2>
+              <p className="qf-body mt-3 max-w-md">Call or message us, and tell us about your event or project.</p>
+
+              <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                <a
+                  href={contactInfo.phoneHref}
+                  className="flex h-14 items-center justify-center gap-3 rounded-2xl bg-lime px-6 font-semibold text-background transition-colors duration-300 hover:bg-lime-soft"
+                >
+                  <FiPhone aria-hidden="true" className="text-lg" />
+                  Call us
+                </a>
+                {telegramUrl && (
+                  <a
+                    href={telegramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex h-14 items-center justify-center gap-3 rounded-2xl border border-white/20 px-6 font-semibold text-white transition-colors duration-300 hover:border-lime hover:text-lime"
+                  >
+                    <FaTelegramPlane aria-hidden="true" className="text-lg" />
+                    Message on Telegram
+                  </a>
+                )}
+              </div>
+
+              <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+                {methods.map((method) => {
+                  const row = (
                     <>
-                      <div className="flex items-start justify-between">
-                        <span className="qf-icon-badge group-hover:border-lime/60 group-hover:bg-lime group-hover:text-background">
-                          <method.icon aria-hidden="true" />
+                      <span className="qf-icon-badge">
+                        <method.icon aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0 flex-1 basis-[60%] sm:basis-0">
+                        <span className="block text-sm text-muted/80">{method.label}</span>
+                        <span className="mt-0.5 block break-words text-base font-medium leading-snug text-white transition-colors duration-300 group-hover:text-lime sm:text-lg">
+                          {method.value}
                         </span>
-                        {method.href && (
-                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/60 transition-all duration-300 group-hover:rotate-45 group-hover:border-lime group-hover:bg-lime group-hover:text-background">
-                            <FiArrowUpRight aria-hidden="true" />
-                          </span>
-                        )}
-                      </div>
-                      <p className="mt-8 font-label text-xs font-semibold uppercase tracking-[0.22em] text-accent-glow">
-                        {method.label}
-                      </p>
-                      <p className="mt-2 break-words font-display text-[1.45rem] leading-snug text-white">{method.value}</p>
+                      </span>
                     </>
                   );
 
                   return (
-                    <motion.div
-                      key={method.label}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: '-60px' }}
-                      transition={{ duration: 0.7, delay: i * 0.08, ease }}
-                    >
+                    <li key={method.label}>
                       {method.href ? (
                         <a
                           href={method.href}
                           {...(method.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                          className="qf-tile group block h-full"
+                          className="group flex items-center gap-3 py-4 sm:gap-4"
                         >
-                          {inner}
+                          {row}
+                          <FiArrowUpRight
+                            aria-hidden="true"
+                            className="shrink-0 text-xl text-white/40 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-lime"
+                          />
                         </a>
                       ) : (
-                        <div className="qf-tile group h-full">{inner}</div>
+                        <div className="flex flex-wrap items-center gap-3 py-4 sm:gap-4">
+                          {row}
+                          <span className="ml-[60px] sm:ml-0"><OpenStatus /></span>
+                        </div>
                       )}
-                    </motion.div>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
 
-              {/* Social */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.7, delay: 0.3, ease }}
-                className="qf-glass flex flex-wrap items-center gap-3 rounded-3xl p-5"
-              >
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-all duration-300 hover:-translate-y-1 hover:border-lime hover:bg-lime hover:text-background"
-                  >
-                    <social.icon size={18} />
-                  </a>
-                ))}
-              </motion.div>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <p className="text-sm text-muted/80">Follow us</p>
+                <ul className="flex flex-wrap gap-2">
+                  {socialLinks.map((social) => (
+                    <li key={social.name}>
+                      <a
+                        href={social.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-sm font-medium text-white/85 transition-colors duration-300 hover:border-lime hover:bg-lime hover:text-background"
+                      >
+                        <social.icon aria-hidden="true" />
+                        {social.name}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Map */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: 0.15, ease }}
-              className="qf-panel group relative min-h-[380px] overflow-hidden lg:col-span-5"
-            >
-              <iframe
-                title={`QF Technology location — ${contactInfo.address}`}
-                src={contactInfo.mapEmbedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                className="absolute inset-0 h-full w-full border-0 [filter:invert(0.9)_hue-rotate(180deg)_saturate(0.8)_brightness(0.95)]"
-              />
+            <div className="relative isolate min-h-[420px] border-t border-white/10 lg:col-span-5 lg:border-l lg:border-t-0">
+              <LocationMap />
 
-              {/* Address bar */}
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-                <div className="qf-glass pointer-events-auto flex items-center justify-between gap-3 rounded-2xl p-3 pl-4">
-                  <span className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-lime text-lg text-background shadow-glow-lime">
-                      <FiMapPin aria-hidden="true" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block font-label text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-glow">
-                        QF Technology
-                      </span>
-                      <span className="block truncate text-sm text-white/85">{contactInfo.address}</span>
-                    </span>
-                  </span>
-                  <a
-                    href={contactInfo.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open ${contactInfo.address} in Google Maps`}
-                    className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 px-3 py-2 text-xs font-semibold text-white/85 transition-colors duration-300 hover:border-lime hover:bg-lime hover:text-background"
-                  >
-                    Open in Maps
-                    <FiArrowUpRight aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </div>
+              <a
+                href={contactInfo.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="absolute inset-x-5 bottom-9 z-10 flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/20 bg-[#071a38] font-semibold text-white shadow-glass transition-colors duration-300 hover:border-lime hover:bg-lime hover:text-background"
+              >
+                Open in Maps
+                <FiArrowUpRight aria-hidden="true" className="text-lg" />
+              </a>
+            </div>
+          </motion.div>
         </Container>
       </section>
     </>

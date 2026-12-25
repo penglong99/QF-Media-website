@@ -32,6 +32,8 @@ export interface PortfolioItem {
   category: PortfolioCategory;
   year: string;
   image: string;
+  /** Public Facebook video/reel URL. When set, the card plays it in place. */
+  facebookVideoUrl?: string;
   description: string;
   tags: string[];
   featured?: boolean;

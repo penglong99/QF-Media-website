@@ -5,6 +5,7 @@ import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import PageHeader from '@/components/layout/PageHeader';
 import ContactCTA from '@/components/sections/ContactCTA';
+import ServiceMonitor from '@/components/sections/ServiceMonitor';
 import FAQ from '@/components/sections/FAQ';
 import { services } from '@/data/services';
 import { processSteps } from '@/data/values';
@@ -26,6 +27,7 @@ export default function Services() {
 
 Every project is unique. Our standard never changes: exceptional quality, creative storytelling, and dependable execution.
 "
+        aside={<ServiceMonitor />}
       />
 
       {/* Service list */}

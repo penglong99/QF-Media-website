@@ -2,24 +2,15 @@ import { motion } from 'framer-motion';
 import SEO from '@/components/ui/SEO';
 import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
-import GlassCard from '@/components/ui/GlassCard';
 import PageHeader from '@/components/layout/PageHeader';
+import PhotoCollage from '@/components/ui/PhotoCollage';
+import MissionVision from '@/components/sections/MissionVision';
+import CoreValues from '@/components/sections/CoreValues';
 import WhyChooseUs from '@/components/sections/WhyChooseUs';
 import Equipment from '@/components/sections/Equipment';
 import TrustedBy from '@/components/sections/TrustedBy';
 import ContactCTA from '@/components/sections/ContactCTA';
-import { FiAward, FiHeart, FiShield, FiStar, FiTrendingUp, FiUsers } from 'react-icons/fi';
-import type { IconType } from 'react-icons';
-import HuyImage from '@/assets/Huy_Mouyheng.png';
-
-const coreValues: { title: string; description: string; icon: IconType }[] = [
-  { title: 'Excellence', description: 'We pursue quality in every frame, every edit, and every project.', icon: FiAward },
-  { title: 'Integrity', description: 'We build lasting relationships through honesty, professionalism, and accountability.', icon: FiShield },
-  { title: 'Creativity', description: 'Every story deserves a unique perspective and thoughtful execution.', icon: FiStar },
-  { title: 'Passion', description: 'We love what we do, and it shows in every production.', icon: FiHeart },
-  { title: 'Innovation', description: 'We embrace new technologies and creative ideas to stay ahead.', icon: FiTrendingUp },
-  { title: 'Collaboration', description: 'Great work is created together—with our clients and within our team.', icon: FiUsers },
-];
+import HuyImage from '@/assets/huy-mouyheng-founder-wide.jpg';
 
 export default function About() {
   return (
@@ -33,6 +24,7 @@ export default function About() {
         eyebrow="About QF-Media"
         title="WE BELIEVE EVERY STORY DESERVES TO BE TOLD BEAUTIFULLY."
         description="QF Media is a professional media production company based in Cambodia, specializing in premium livestreaming, photography, videography, and studio production. We help brands, businesses, organizations, and events communicate through compelling visual storytelling"
+        aside={<PhotoCollage />}
       />
 
       {/* Story */}
@@ -101,58 +93,9 @@ export default function About() {
         </Container>
       </section>
 
-      {/* Mission / Vision */}
-      <section className="qf-band py-24 lg:py-32">
-        <Container>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <GlassCard>
-              <span className="qf-eyebrow">Mission</span>
-              <p className="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl">
-                To deliver premium livestreaming, photography, videography, and studio production services with creativity, professionalism, and technical excellence. We are committed to helping businesses, organizations, and communities communicate their stories through impactful visual content while building lasting relationships based on trust and exceptional client experiences.
-              </p>
-            </GlassCard>
-            <GlassCard>
-              <span className="qf-eyebrow">Vision</span>
-              <p className="mt-6 text-lg leading-relaxed text-white/90 sm:text-xl">
-                To become one of Cambodia's most trusted and recognized media production companies, transforming ideas into meaningful visual experiences through creativity, innovation, and excellence.
-              </p>
-            </GlassCard>
-          </div>
-        </Container>
-      </section>
+      <MissionVision />
 
-      {/* Our Values */}
-      <section className="py-24 lg:py-32">
-        <Container>
-          <SectionHeading
-            eyebrow="Our Values"
-            title="THE VALUES THAT DRIVE US"
-            description="Our values guide every decision, every conversation, and every frame we create."
-            align="center"
-          />
-
-          <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {coreValues.map((value, i) => (
-              <motion.div
-                key={value.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.7, delay: (i % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <GlassCard className="h-full">
-                  <span className="qf-icon-badge group-hover:border-lime/60 group-hover:bg-lime group-hover:text-background">
-                    <value.icon aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 text-2xl text-white">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted/80">{value.description}</p>
-                </GlassCard>
-              </motion.div>
-            ))}
-          </div>
-        </Container>
-      </section>
-
+      <CoreValues />
       <WhyChooseUs />
       <Equipment />
       <TrustedBy />

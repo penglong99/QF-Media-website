@@ -5,12 +5,16 @@ import imageLogo from '@/assets/image.png';
 import goodCitizenLogo from '@/assets/good-citizen.png';
 import scoutLogo from '@/assets/Scout.png';
 import ssypeLogo from '@/assets/SSYPE.jpg';
+import fusaacLogo from '@/assets/Fusacc.jpg';
+import asiaTefLogo from '@/assets/asiatef.png';
 
 const trustedLogos = [
   { id: 'ngo', name: '3rd National Scout Photo Contest', image: imageLogo },
   { id: 'good-citizen', name: 'Good Citizen', image: goodCitizenLogo },
   { id: 'company', name: 'Scout Cambodia', image: scoutLogo },
   { id: 'school', name: 'Sseayp Cambodia Contingent - Khemara Crew', image: ssypeLogo },
+  { id: 'fusaac', name: 'FUSAAC', image: fusaacLogo },
+  { id: 'asiatef', name: 'AsiaTEF', image: asiaTefLogo },
 ];
 
 export default function TrustedBy() {
@@ -33,7 +37,7 @@ export default function TrustedBy() {
           Trusted by organizations that value quality, creativity, and professionalism.
         </motion.p>
 
-        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {trustedLogos.map((logo, index) => (
             <motion.div
               key={logo.id}

@@ -1,7 +1,7 @@
 import type { PortfolioItem } from '@/types';
 import P1 from '@/assets/P1.jpg';
-import P2 from '@/assets/P2.jpg';
 import P3 from '@/assets/P3.jpg';
+import equipmentTelephoto from '@/assets/equipment-telephoto.jpg';
 
 export const portfolioItems: PortfolioItem[] = [
   {
@@ -11,6 +11,7 @@ export const portfolioItems: PortfolioItem[] = [
     category: 'Video Production',
     year: '2025',
     image: P1,
+    facebookVideoUrl: 'https://www.facebook.com/reel/2274501226653273',
     description:
       'A 90-second brand film built around Aurora\u2019s product launch, shot over two days on location with a five-person crew, edited for both broadcast and social cutdowns.',
     tags: ['Brand Film', 'Color Grade', 'Sound Design'],
@@ -22,7 +23,7 @@ export const portfolioItems: PortfolioItem[] = [
     client: 'Nordic Coffee Co.',
     category: 'Videography & Photography',
     year: '2025',
-    image: P2,
+    image: P1,
     description:
       'A full identity system for a specialty roaster — wordmark, packaging, and a flexible grid system used across bags, cups, and signage.',
     tags: ['Logo', 'Packaging', 'Guidelines'],
@@ -45,7 +46,7 @@ export const portfolioItems: PortfolioItem[] = [
     client: 'Lumen Architects',
     category: 'Professional Equipment',
     year: '2025',
-    image: P3,
+    image: equipmentTelephoto,
     description:
       'A portfolio website built to load instantly on slow connections while still showcasing large-format architectural photography.',
     tags: ['Web Design', 'Next.js', 'Performance'],

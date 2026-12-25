@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import Container from '@/components/ui/Container';
 
@@ -5,11 +6,13 @@ interface PageHeaderProps {
   eyebrow: string;
   title: string;
   description?: string;
+  /** Optional visual: right side on large screens, below the text on small ones */
+  aside?: ReactNode;
 }
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
+export default function PageHeader({ eyebrow, title, description, aside }: PageHeaderProps) {
   return (
     <section className="p-2 sm:p-4">
       <div className="qf-panel">
@@ -23,6 +26,7 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
 
         <Container className="relative z-10 pb-16 pt-36 sm:pb-20 lg:pb-24 lg:pt-44">
           <motion.div
+            className={aside ? 'lg:max-w-[52%] xl:max-w-[62%]' : undefined}
             initial="hidden"
             animate="show"
             variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } } }}
@@ -38,7 +42,9 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
                 hidden: { opacity: 0, y: 30, filter: 'blur(10px)' },
                 show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease } },
               }}
-              className="mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl lg:text-[4.5rem]"
+              className={`mt-6 max-w-4xl text-[2.6rem] leading-[1.05] text-white sm:text-6xl ${
+                aside ? 'lg:text-[3.25rem] xl:text-[4.5rem]' : 'lg:text-[4.5rem]'
+              }`}
             >
               {title}
             </motion.h1>
@@ -51,6 +57,17 @@ export default function PageHeader({ eyebrow, title, description }: PageHeaderPr
               </motion.p>
             )}
           </motion.div>
+
+          {aside && (
+            <motion.div
+              initial={{ opacity: 0, x: 40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 1, delay: 0.35, ease }}
+              className="mt-12 h-[420px] lg:absolute lg:bottom-0 lg:right-10 lg:top-24 lg:mt-0 lg:h-auto lg:w-[38%] xl:w-[32%]"
+            >
+              {aside}
+            </motion.div>
+          )}
         </Container>
       </div>
     </section>

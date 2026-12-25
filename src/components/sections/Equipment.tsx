@@ -1,22 +1,36 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { FiArrowLeft, FiArrowRight, FiCamera, FiAperture } from 'react-icons/fi';
+import { FiAperture, FiArrowLeft, FiArrowRight, FiCamera, FiMic, FiSun } from 'react-icons/fi';
 import Container from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
-import E0 from '@/assets/E0.jpg';
-import E1 from '@/assets/E1.jpg';
-import E2 from '@/assets/E2.jpg';
-import E3 from '@/assets/E3.jpg';
-import E4 from '@/assets/E4.jpg';
-import E5 from '@/assets/E5.jpg';
-import cameraImage from '@/assets/hero.jpg';
-import workstationImage from '@/assets/P2.jpg';
+import sonyFx3 from '@/assets/equipment/sony-fx3.webp';
+import sonyA7iv from '@/assets/equipment/sony-a7-iv.webp';
+import sonyA7cii from '@/assets/equipment/sony-a7c-ii.webp';
+import sony1635 from '@/assets/equipment/sony-16-35mm.webp';
+import sony2470 from '@/assets/equipment/sony-24-70mm.webp';
+import sony70200 from '@/assets/equipment/sony-70-200mm-f4.webp';
+import rodecaster from '@/assets/equipment/rodecaster-pro-ii.webp';
+import podmic from '@/assets/equipment/rode-podmic-usb.webp';
+import larkM2 from '@/assets/equipment/hollyland-lark-m2.webp';
+import zoomH6 from '@/assets/equipment/zoom-h6essential.webp';
+import godoxLp1200r from '@/assets/equipment/godox-lp1200r.webp';
+import godoxLa600r from '@/assets/equipment/godox-la600r.webp';
+import godoxLa300r from '@/assets/equipment/godox-la300r.webp';
+import godoxLa300bi from '@/assets/equipment/godox-la300bi.webp';
+import amaranF22c from '@/assets/equipment/amaran-f22c.webp';
+import godoxTl120 from '@/assets/equipment/godox-tl120.webp';
+import godoxV860 from '@/assets/equipment/godox-v860.webp';
+import djiAir3s from '@/assets/equipment/dji-air-3s.webp';
+import djiRs5 from '@/assets/equipment/dji-rs-5.webp';
+import atemMiniPro from '@/assets/equipment/atem-mini-pro.webp';
+import solidcom from '@/assets/equipment/hollyland-solidcom-c1-pro.webp';
 
 interface EquipmentCard {
   name: string;
   description: string;
   image: string;
   badge?: string;
+  quantity?: number;
 }
 
 interface EquipmentCategory {
@@ -31,38 +45,54 @@ const categories: EquipmentCategory[] = [
   {
     id: 'cameras-lenses',
     title: 'Cameras & Lenses',
-    subtitle: 'Premium imaging gear for cinematic capture and polished storytelling.',
+    subtitle: 'Full-frame Sony cameras and lenses for cinematic video and sharp photography.',
     icon: <FiCamera size={20} />,
     items: [
-      { name: 'Sony FX3', description: 'Compact cinema camera with advanced low-light performance.', image: E0, badge: 'Cinema' },
-      { name: 'Sony A7 IV', description: 'Hybrid full-frame mirrorless camera for photo and video.', image: E1, badge: 'Full Frame' },
-      { name: 'Sony A6700', description: 'High-speed APS-C camera for versatile run-and-gun workflows.', image: E2, badge: 'APS-C' },
-      { name: 'Sony 24-70mm GM II', description: 'Professional standard zoom with pristine sharpness.', image: E3, badge: 'G Master' },
-      { name: 'Sony 70-200mm GM II', description: 'Telephoto zoom optimized for handheld and tripod use.', image: E4, badge: 'G Master' },
-      { name: 'Sony 16-35mm GM', description: 'Wide-angle lens for dramatic landscapes and interiors.', image: E5, badge: 'G Master' },
-      { name: 'Sigma 24-70mm', description: 'Fast standard zoom with excellent value and performance.', image: cameraImage, badge: 'Art Series' },
-      { name: 'DJI RS4 Gimbal', description: 'Stabilized motion control for silky-smooth handheld footage.', image: cameraImage, badge: 'Stabilized' },
-      { name: 'DJI Drone', description: 'Aerial capture with cinematic motion and precision control.', image: cameraImage, badge: 'Aerial' },
+      { name: 'Sony FX3 Cinema Camera', description: 'Compact full-frame cinema camera with strong low-light performance.', image: sonyFx3, badge: 'Cinema' },
+      { name: 'Sony A7 IV', description: 'Full-frame hybrid camera for both photo and video.', image: sonyA7iv, badge: 'Full Frame', quantity: 3 },
+      { name: 'Sony A7C II', description: 'Full-frame quality in a small body for fast-moving shoots.', image: sonyA7cii, badge: 'Full Frame' },
+      { name: 'Sony 16–35mm Lens', description: 'Wide-angle zoom for venues, stages, and interiors.', image: sony1635, badge: 'Wide' },
+      { name: 'Sony 24–70mm Lens', description: 'Versatile standard zoom for events and interviews.', image: sony2470, badge: 'Standard' },
+      { name: 'Sony FE 70–200mm F4 Macro G OSS II Lens', description: 'Stabilized telephoto zoom for distant moments and close-up detail.', image: sony70200, badge: 'Telephoto' },
+    ],
+  },
+  {
+    id: 'audio',
+    title: 'Audio',
+    subtitle: 'Clear, dependable sound for podcasts, interviews, and live events.',
+    icon: <FiMic size={20} />,
+    items: [
+      { name: 'RØDECaster Pro II Audio Mixer', description: 'All-in-one audio production console for podcasts and livestreams.', image: rodecaster, badge: 'Mixer' },
+      { name: 'RØDE PodMic USB', description: 'Dynamic broadcast microphone for rich, focused voice.', image: podmic, badge: 'Microphone', quantity: 3 },
+      { name: 'Hollyland Lark M2 Wireless Microphone', description: 'Tiny clip-on wireless microphones for interviews on the move.', image: larkM2, badge: 'Wireless' },
+      { name: 'Zoom H6essential Recorder', description: 'Portable multitrack recorder with 32-bit float recording.', image: zoomH6, badge: 'Recorder' },
+    ],
+  },
+  {
+    id: 'lighting',
+    title: 'Lighting',
+    subtitle: 'Studio and location lighting to shape every scene.',
+    icon: <FiSun size={20} />,
+    items: [
+      { name: 'Godox Litemons LP1200R RGB Light Panel', description: 'Soft, even panel light with full RGB color control.', image: godoxLp1200r, badge: 'RGB', quantity: 2 },
+      { name: 'Godox LA600R LED Light', description: 'High-output RGB key light for large sets and stages.', image: godoxLa600r, badge: 'RGB' },
+      { name: 'Godox LA300R LED Light', description: 'Powerful RGB light for studio and location work.', image: godoxLa300r, badge: 'RGB' },
+      { name: 'Godox Litemons LA300Bi Bi-Color LED Light', description: 'Adjustable warm-to-cool light for natural skin tones.', image: godoxLa300bi, badge: 'Bi-Color' },
+      { name: 'Amaran F22c RGB Flexible Light Mat', description: 'Thin, flexible light mat that fits into tight spaces.', image: amaranF22c, badge: 'Flexible' },
+      { name: 'Godox TL120 RGB Tube Light', description: 'Color tube light for accents, backgrounds, and creative looks.', image: godoxTl120, badge: 'RGB' },
+      { name: 'Godox V860 Camera Flash', description: 'Fast on-camera flash for events and portraits.', image: godoxV860, badge: 'Flash' },
     ],
   },
   {
     id: 'other-equipment',
     title: 'Other Equipment',
-    subtitle: 'Support gear and studio essentials that keep production running smoothly.',
+    subtitle: 'Aerial, stabilization, live switching, and crew communication.',
     icon: <FiAperture size={20} />,
     items: [
-      { name: 'LED Lighting', description: 'Color-calibrated fixtures for cinematic illumination.', image: workstationImage },
-      { name: 'Softbox', description: 'Diffused light for flattering, polished portrait work.', image: workstationImage },
-      { name: 'RGB Lights', description: 'Creative color accents for mood and atmosphere.', image: workstationImage },
-      { name: 'Tripods', description: 'Reliable support for precise framing and stable capture.', image: workstationImage },
-      { name: 'Monopods', description: 'Lightweight support for agile run-and-gun shooting.', image: workstationImage },
-      { name: 'C Stands', description: 'Heavy-duty rigging for secure grip and accessory support.', image: workstationImage },
-      { name: 'Teleprompter', description: 'Smooth presentation control for polished on-camera delivery.', image: workstationImage },
-      { name: 'Live Streaming System', description: 'Broadcast-ready switcher and encoder for hybrid events.', image: workstationImage },
-      { name: 'Editing Workstation', description: 'High-performance desktop for fast editing and grading.', image: workstationImage },
-      { name: 'High-speed Storage', description: 'Fast and reliable media storage for large camera files.', image: workstationImage },
-      { name: 'Batteries', description: 'Long-lasting power for extended field shoots.', image: workstationImage },
-      { name: 'Camera Bags', description: 'Protective cases designed for gear, travel, and quick access.', image: workstationImage },
+      { name: 'DJI Air 3S Drone', description: 'Dual-camera drone for smooth cinematic aerial footage.', image: djiAir3s, badge: 'Aerial' },
+      { name: 'DJI RS 5 Gimbal', description: 'Camera stabilizer for smooth handheld movement.', image: djiRs5, badge: 'Stabilizer', quantity: 2 },
+      { name: 'Blackmagic ATEM Mini Pro Switcher', description: 'Live multi-camera switcher for streaming and recording.', image: atemMiniPro, badge: 'Live' },
+      { name: 'Hollyland Solidcom C1 Pro-6S Wireless Intercom', description: 'Six-person wireless headset system that keeps the crew in sync.', image: solidcom, badge: 'Intercom' },
     ],
   },
 ];
@@ -135,7 +165,7 @@ export default function Equipment() {
             return (
               <div
                 key={category.id}
-                className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-card/40 p-6 backdrop-blur-sm sm:p-9"
+                className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#071a38] p-6 sm:p-9"
               >
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                   <div>
@@ -175,12 +205,12 @@ export default function Equipment() {
 
                 <div className="relative mt-10">
                   <div
-                    className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0f2d3d] to-transparent transition-opacity sm:w-16 ${
+                    className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#071a38] to-transparent transition-opacity sm:w-16 ${
                       value > 0.5 ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
                   <div
-                    className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0f2d3d] to-transparent transition-opacity sm:w-16 ${
+                    className={`pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#071a38] to-transparent transition-opacity sm:w-16 ${
                       value < 99.5 ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
@@ -206,9 +236,9 @@ export default function Equipment() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-80px' }}
                         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                        className="group w-[260px] shrink-0 snap-start overflow-hidden rounded-3xl border border-white/10 bg-background/80 transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow-accent sm:w-[290px]"
+                        className="group w-[260px] shrink-0 snap-start overflow-hidden rounded-3xl border border-white/10 bg-[#040f24] transition-all duration-500 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow-accent sm:w-[290px]"
                       >
-                        <div className="relative overflow-hidden bg-card">
+                        <div className="relative overflow-hidden bg-[#040f24]">
                           <img
                             src={item.image}
                             alt={item.name}
@@ -220,6 +250,11 @@ export default function Equipment() {
                           {item.badge && (
                             <span className="absolute left-4 top-4 inline-flex rounded-full border border-white/10 bg-background/70 px-3 py-1 font-label text-[11px] font-semibold uppercase tracking-[0.18em] text-lime backdrop-blur">
                               {item.badge}
+                            </span>
+                          )}
+                          {item.quantity && (
+                            <span className="absolute right-4 top-4 inline-flex rounded-full bg-lime px-2.5 py-1 font-label text-xs font-bold text-background">
+                              ×{item.quantity}
                             </span>
                           )}
                         </div>
